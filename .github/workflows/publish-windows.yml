@@ -1,0 +1,74 @@
+name: Publish Windows release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-windows-release
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - name: Download and verify build inputs
+        shell: pwsh
+        run: |
+          $inputs = Join-Path $env:RUNNER_TEMP 'sniper-release-inputs'
+          New-Item -ItemType Directory -Path $inputs | Out-Null
+          $electron = '45.3.2'
+          $electronHash = 'cd1ab0d49c2f76838c0c9ff75afefb4d9d85ca59036691932bf35be8eceba98b'
+          curl.exe --fail --location --retry 2 --silent --show-error 'https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip' --output "$inputs/python.zip"
+          if ($LASTEXITCODE -ne 0) { throw 'Python download failed' }
+          curl.exe --fail --location --retry 2 --silent --show-error "https://github.com/electron/electron/releases/download/v$electron/electron-v$electron-win32-x64.zip" --output "$inputs/electron.zip"
+          if ($LASTEXITCODE -ne 0) { throw 'Electron download failed' }
+          curl.exe --fail --location --retry 2 --silent --show-error 'https://github.com/electron-userland/electron-builder-binaries/releases/download/nsis-3.0.4.1/nsis-3.0.4.1.7z' --output "$inputs/nsis.7z"
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS download failed' }
+          if ((Get-FileHash "$inputs/nsis.7z").Hash -ne '9877DF902530F96357D13A7A31AE2B9DF67F48B11FFC9A1700A7C961574EC5FA') {
+            throw 'NSIS SHA-256 mismatch'
+          }
+          New-Item -ItemType Directory -Path "$inputs/nsis" | Out-Null
+          tar.exe -xf "$inputs/nsis.7z" -C "$inputs/nsis"
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS extraction failed' }
+          python -m pip download --only-binary=:all: --no-deps Pillow==13.0.0 --dest $inputs
+          if ($LASTEXITCODE -ne 0) { throw 'Pillow download failed' }
+          $wheel = Get-ChildItem -LiteralPath $inputs -Filter 'pillow-*-cp313-cp313-win_amd64.whl'
+          if (@($wheel).Count -ne 1) { throw 'Expected the Windows x64 CPython 3.13 Pillow wheel' }
+          "SNIPER_INPUTS=$inputs" >> $env:GITHUB_ENV
+          "SNIPER_PILLOW=$($wheel.FullName)" >> $env:GITHUB_ENV
+          "SNIPER_ELECTRON_SHA=$electronHash" >> $env:GITHUB_ENV
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          $inputs = $env:SNIPER_INPUTS
+          $env:NSISDIR = "$inputs/nsis"
+          python packaging/windows/build.py --makensis "$inputs/nsis/Bin/makensis.exe" --python "$inputs/python.zip" --electron "$inputs/electron.zip" --pillow $env:SNIPER_PILLOW --output "$env:RUNNER_TEMP/SNIPER-PRO-Setup.exe" --electron-sha256 $env:SNIPER_ELECTRON_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Installer build failed' }
+      - name: Test install, start, repair and uninstall
+        shell: pwsh
+        run: |
+          python packaging/windows/smoke.py "$env:RUNNER_TEMP/SNIPER-PRO-Setup.exe"
+          if ($LASTEXITCODE -ne 0) { throw 'Installer verification failed' }
+      - name: Publish installer and checksum
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'SNIPER-PRO-Setup.exe'
+          $checksum = Join-Path $env:RUNNER_TEMP 'SHA256SUMS.txt'
+          $hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  SNIPER-PRO-Setup.exe" | Set-Content -LiteralPath $checksum -Encoding ascii
+          $version = (Get-Content -LiteralPath 'desktop/package.json' -Raw | ConvertFrom-Json).version
+          gh release create "v$version" $installer $checksum --target $env:GITHUB_SHA --title "SNIPER PRO $version" --notes-file packaging/windows/release-notes.md --latest
+          if ($LASTEXITCODE -ne 0) { throw 'GitHub release publication failed' }
