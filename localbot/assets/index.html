@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="local-token" content="__LOCAL_TOKEN__"><title>QUOTEX AI SNIPER PRO</title><link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/icons.css"><script src="/assets/app.js" defer></script><script src="/assets/smart-touch.js" defer></script></head><body>
+<header class="topbar"><a class="brand" href="/"><img src="/assets/sniper-logo.png" alt="SNIPER PRO"><span><b dir="ltr">SNIPER <em>PRO</em></b><small data-i18n="tagline"></small></span></a><div class="preferences"><span id="connection" class="badge"></span><label class="sr-only" for="language">Language</label><select id="language" aria-label="Language"><option value="ar">AR · العربية</option><option value="en">EN · English</option><option value="fr">FR · Français</option><option value="es">ES · Español</option><option value="pt">PT · Português</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option></select><select id="theme" aria-label="Theme"><option value="dark" data-i18n="dark"></option><option value="light" data-i18n="light"></option></select></div></header>
+<nav class="desk-navigation"><button data-page="live" data-i18n="live" aria-pressed="true" data-icon="chart"></button><button data-page="opportunities" aria-pressed="false"><span class="opportunity-bell" data-icon="bell" aria-hidden="true"></span><span data-i18n="opportunities"></span><span id="opportunity-count" class="opportunity-count" aria-hidden="true" hidden></span></button><button data-page="control" data-i18n="control" aria-pressed="false" data-icon="settings"></button><button data-page="automation" data-i18n="smartSignals" aria-pressed="false" data-icon="pulse"></button><button data-page="trades" data-i18n="tradeWatch" aria-pressed="false" data-icon="eye"></button><button data-page="touch" data-i18n="touchDashboard" aria-pressed="false" data-icon="target"></button></nav>
+<span id="opportunity-announcement" class="sr-only" role="status"></span>
+<main>
+<section id="page-opportunities" class="page" hidden>
+  <section class="panel">
+    <h1 data-i18n="opportunities" data-icon="radar"></h1>
+    <label class="check"><input type="checkbox" id="opportunity-monitor"><span data-i18n="opportunityMonitor"></span></label>
+    <p class="muted" id="opportunity-monitor-status" aria-live="polite" hidden></p>
+    <p class="muted" id="radar-timeframes-status" hidden></p>
+    <p class="muted" id="opportunity-coverage"></p>
+    <div class="watch-cards" id="opportunity-list"></div>
+  </section>
+  <section class="panel" id="opportunity-details" hidden>
+    <div class="panel-heading"><h2 id="opportunity-asset" dir="auto" tabindex="-1"></h2><span id="opportunity-state" class="badge"></span></div>
+    <p id="opportunity-summary"></p>
+    <p class="muted" id="opportunity-reason" hidden></p>
+    <p class="muted" id="opportunity-ma" hidden></p>
+    <p class="muted" id="opportunity-timeframes" hidden></p>
+    <p class="muted" id="opportunity-timing"></p>
+    <p class="muted" id="opportunity-payout"></p>
+    <button id="opportunity-open" class="primary" data-i18n="opportunityOpen"></button>
+  </section>
+</section>
+<section id="page-live" class="page"><div class="live-workspace">
+<section class="market-panel"><div class="panel-heading"><div><span class="eyebrow" data-i18n="live"></span><h1 id="live-pair-title">—</h1></div><div class="chips"><span id="live-account-mode" class="badge" dir="auto" data-i18n="UNKNOWN"></span><span id="live-source-badge" class="badge" data-i18n="marketUnavailable"></span></div></div><p id="live-payout-guard" class="muted"></p><div class="price-strip"><strong id="live-price" dir="ltr">—</strong><span id="live-bar-note"></span></div>
+<div class="chart-toolbar"><select id="focus-pair" aria-label="Pair"></select><label><span data-i18n="bars"></span><select id="chart-bars"><option>60</option><option selected>120</option><option>240</option><option>500</option></select></label><label class="check"><input id="chart-levels" type="checkbox" checked><span data-i18n="levels"></span></label></div>
+<dl class="market-status"><div><dt data-i18n="proBalance"></dt><dd id="pro-balance" dir="ltr">—</dd></div><div><dt data-i18n="proLastTick"></dt><dd id="pro-last-tick" dir="auto">—</dd></div><div><dt data-i18n="proPriceSource"></dt><dd id="pro-price-source" dir="auto">—</dd></div></dl><p id="pro-feed-status" class="muted" role="status"></p>
+<label class="check"><input id="pair-sync-enabled" type="checkbox"><span data-i18n="pairSyncEnable"></span></label><p id="pair-sync-state" class="muted" role="status" data-i18n="pairSyncOff"></p><div class="chart-surface"><canvas id="live-candles" role="img" data-i18n-aria="levels"></canvas><div id="chart-tooltip" class="chart-tooltip" hidden dir="ltr"></div></div><div class="chart-footer"><span id="chart-source"></span><span id="live-source-time" dir="ltr"></span></div><p class="muted" data-i18n="levelBasis"></p></section>
+<section id="ai-trading-chart-controls" class="muted" hidden>
+  <label>AI Trading <select id="ai-trading-timeframe" aria-label="AI Trading timeframe"><option value="60">M1</option><option value="300">M5</option></select></label>
+  <label class="check"><input type="checkbox" id="ai-trading-path" checked> Projection</label>
+  <label class="check"><input type="checkbox" id="ai-trading-range" checked> Estimated range</label>
+  <label class="check"><input type="checkbox" id="ai-trading-ema" checked> EMA</label>
+  <label class="check"><input type="checkbox" id="ai-trading-bands"> Bollinger</label>
+  <label class="check"><input type="checkbox" id="ai-trading-levels" checked> <span data-i18n="levels"></span></label>
+  <label class="check"><input type="checkbox" id="ai-trading-markers"> Direction</label>
+  <label class="check"><input type="checkbox" id="ai-trading-details"> Analysis</label>
+  <p id="ai-trading-summary"></p>
+  <pre id="ai-trading-evidence" hidden></pre>
+</section>
+<section class="decision-stage"><div><span class="eyebrow" data-i18n="decision"></span><h2 id="research-decision">—</h2><p id="research-why"></p><p id="five-minute-context" aria-live="polite"></p><p id="manual-candle-context" hidden></p></div><div class="entry-plan"><small data-i18n="entry"></small><b id="research-entry" dir="ltr">—</b><small id="research-expiry"></small></div></section>
+<div id="research-factors" class="factors"></div>
+<p id="pro-signal-status" class="muted" role="status"></p>
+<section class="panel"><div class="panel-heading"><h2 data-i18n="pairs" data-icon="switch"></h2><span id="watch-count" class="badge"></span></div><div id="watch-cards" class="watch-cards"></div><p class="muted" data-i18n="coverage"></p></section>
+<details class="panel"><summary data-i18n="evidence"></summary><p data-i18n="noEdge"></p><p data-i18n="notProbability"></p><pre id="research-evidence" dir="ltr"></pre></details></div></section>
+<section id="page-control" class="page" hidden>
+<section id="health-panel" class="panel">
+  <div class="panel-heading">
+    <h2 data-icon="shield" data-i18n="healthTitle"></h2>
+    <span id="health-connection" class="badge" role="status"></span>
+  </div>
+  <div id="health-components" class="health-components"></div>
+  <details id="health-history">
+    <summary data-icon="history" data-i18n="healthHistory"></summary>
+    <ol id="health-events" class="health-events"></ol>
+    <p id="health-empty" class="muted" data-i18n="healthEmpty"></p>
+  </details>
+</section>
+<section id="learning-panel" class="panel">
+  <div class="panel-heading">
+    <h2 data-icon="history" data-i18n="learningTitle"></h2>
+    <label><span data-i18n="learningPeriod"></span> <select id="learning-period"></select></label>
+  </div>
+  <p id="learning-state" class="muted" role="status"></p>
+  <div id="learning-results" class="stats"></div>
+  <div id="learning-strategies"></div>
+  <details id="learning-manual-candles" hidden>
+    <summary data-i18n="manual_candle_context" data-icon="history"></summary>
+    <ul id="learning-manual-candle-results"></ul>
+  </details>
+  <details id="learning-direct-quality">
+    <summary data-i18n="learningDirectQualityTitle" data-icon="history"></summary>
+    <p id="learning-direct-quality-summary" class="muted"></p>
+  </details>
+  <details id="learning-timing">
+    <summary data-i18n="learningTimingTitle" data-icon="history"></summary>
+    <p id="learning-timing-summary" class="muted"></p>
+    <p id="learning-timing-retests" class="muted"></p>
+    <div id="learning-timing-results"></div>
+  </details>
+  <details id="learning-stability">
+    <summary data-i18n="learningStabilityTitle" data-icon="history"></summary>
+    <p id="learning-stability-summary" class="muted"></p>
+    <div id="learning-stability-results"></div>
+  </details>
+  <p class="muted" data-i18n="learningBasis"></p>
+</section>
+<div class="settings-grid">
+<section class="panel"><span class="eyebrow" data-i18n="control"></span><h1 data-i18n="control" data-icon="settings"></h1><section class="signal-console"><div class="signal-console-head"><strong id="signal-switch-state" class="badge" dir="ltr">OFF</strong><span id="signal-session-state"></span></div><div class="field-grid"><label><span data-i18n="signalCount"></span><select id="alert-count" form="alert-config-form"></select></label><label><span data-i18n="signalRuntime"></span><select id="alert-runtime" form="alert-config-form"></select></label></div><div class="actions"><button id="alert-confirm" type="submit" form="alert-config-form" class="primary" data-i18n="signalOn"></button><button id="alert-pause" type="button" data-i18n="signalOff"></button><button id="alert-new" type="button" data-i18n="signalNew"></button></div><label class="check"><input id="signal-rotation-enabled" type="checkbox" disabled><span data-i18n="signalRotation"></span></label><p id="signal-rotation-status" class="muted" role="status"></p><div id="signal-session-summary" aria-live="polite"></div><label class="check"><input id="session-program-enabled" type="checkbox" disabled><span data-i18n="sessionProgram"></span></label><p id="session-program-state" class="muted" role="status"></p><label class="check"><input id="entry-cancellation-enabled" type="checkbox" disabled><span data-i18n="entryCancellationEnabled"></span></label><p class="muted" data-i18n="signalCountHelp"></p></section><p class="muted" data-i18n="payoutRule"></p><p id="alert-active" class="muted"></p><form id="alert-config-form"><fieldset id="alert-config-fields"><legend data-i18n="pairs"></legend><label class="check"><input id="watch-all" type="checkbox"><span data-i18n="allPairs"></span></label><div class="pair-catalog-tools"><button id="pair-refresh" type="button" data-i18n="catalogRefresh" data-icon="refresh"></button><select id="pair-kind" aria-label="Pair filter"><option value="all" data-i18n="catalogAll"></option><option value="standard" data-i18n="catalogStandard"></option><option value="otc">OTC</option></select></div><p id="pair-catalog-summary" class="muted" aria-live="polite"></p><p id="pair-catalog-state" class="muted" role="status"></p><input id="pair-search" type="search" placeholder="EUR/USD · OTC" dir="ltr"><div id="pair-options" class="pair-options"></div><p class="muted" data-i18n="coverage"></p><label for="alert-duration" data-i18n="duration"></label><select id="alert-duration"><option value="60">1M</option><option value="300">5M</option></select><label class="check"><input id="duration-sync-enabled" type="checkbox"><span data-i18n="durationSyncEnable"></span></label><p id="duration-sync-state" class="muted" role="status" data-i18n="durationSyncOff"></p><p id="alert-example" class="muted" dir="ltr"></p><label data-i18n="indicators"></label><div class="indicator-picks"><label class="check"><input id="alert-ema" type="checkbox" checked>EMA 9/21</label><label class="check"><input id="alert-rsi" type="checkbox" checked>RSI 14</label><label class="check"><input id="alert-macd" type="checkbox" checked>MACD 12/26/9</label></div><label for="alert-mode" data-i18n="analysisMode"></label><select id="alert-mode"><option value="research" data-i18n="researchMode"></option><option value="indicators" data-i18n="indicatorMode"></option></select><label class="check"><input id="alert-ml" type="checkbox"><span data-i18n="ml"></span></label><label class="check"><input id="alert-price-action" type="checkbox"><span data-i18n="priceFilter"></span></label><label class="check"><input id="alert-regime" type="checkbox"><span data-i18n="regimeFilter"></span></label><p class="muted" data-i18n="closedOnly"></p></fieldset><p id="alert-draft" class="muted"></p></form><p id="alert-feedback" role="status"></p><p id="alert-diagnostic"></p><div id="alert-votes" class="chips"></div><p id="alert-counters" class="muted" dir="ltr"></p></section>
+<section id="telegram-channel-panel" class="panel">
+  <h2 data-i18n="telegramChannel" data-icon="channel"></h2>
+  <p class="muted" data-i18n="channelHelp"></p>
+  <form id="telegram-channel-form">
+    <label for="telegram-channel" data-i18n="telegramChannel"></label>
+    <input id="telegram-channel" placeholder="@your_channel" maxlength="80" dir="ltr" spellcheck="false">
+    <button id="telegram-channel-verify" class="primary" data-i18n="verify" data-icon="check"></button>
+  </form>
+  <label class="check"><input id="telegram-channel-enabled" type="checkbox"><span data-i18n="channelEnable"></span></label>
+  <button id="telegram-channel-test" type="button" data-i18n="test" data-icon="channel"></button>
+  <p id="telegram-channel-state" role="status"></p>
+</section>
+<!-- Analysis Engine & Signal Delivery Mode Selectors -->
+<div class="panel" id="analysis-engine-panel">
+  <h2 data-i18n="analysisEngine" data-icon="settings"></h2>
+  <div class="field-grid">
+    <label><span data-i18n="analysisEngineSelectorLabel"></span>
+      <select id="analysis-engine-selector">
+        <option value="manual" data-i18n="manualStrategyLabel"></option>
+        <option value="ai-auto" data-i18n="aiAutoStrategyLabel"></option>
+      </select>
+    </label>
+    <label><span data-i18n="signalDeliveryModeLabel"></span>
+      <select id="signal-delivery-mode-selector">
+        <option value="shadow" data-i18n="deliveryModeShadow"></option>
+        <option value="demo" data-i18n="deliveryModeDemo"></option>
+        <option value="live" data-i18n="deliveryModeLive"></option>
+      </select>
+    </label>
+  </div>
+  <p id="analysis-engine-status" class="muted" role="status"></p>
+  <p id="delivery-mode-safety-note" class="muted" data-i18n="demoSafetyNote"></p>
+  <p id="bot1-session-delivery-notice" class="muted" role="status"></p>
+</div>
+<div id="ai-auto-config" class="panel" hidden>
+  <h2 data-i18n="aiAutoTitle" data-icon="pulse"></h2>
+  <p class="muted" data-i18n="aiAutoHelp"></p>
+  <p id="ai-auto-state" role="status"></p>
+  <div id="ai-auto-comparison" class="comparison-grid">
+    <div class="comparison-column">
+      <h3 data-i18n="manualStrategy"></h3>
+      <dl class="comparison-details">
+        <div><dt data-i18n="regime"></dt><dd id="manual-regime">—</dd></div>
+        <div><dt data-i18n="decision"></dt><dd id="manual-decision">—</dd></div>
+        <div><dt data-i18n="reasons"></dt><dd id="manual-reasons">—</dd></div>
+        <div><dt data-i18n="lastSignal"></dt><dd id="manual-last-signal">—</dd></div>
+      </dl>
+    </div>
+    <div class="comparison-divider" aria-hidden="true"></div>
+    <div class="comparison-column">
+      <h3 data-i18n="aiAutoStrategy"></h3>
+      <dl class="comparison-details">
+        <div><dt data-i18n="regime"></dt><dd id="ai-regime">—</dd></div>
+        <div><dt data-i18n="regimeConfidence"></dt><dd id="ai-regime-confidence">—</dd></div>
+        <div><dt data-i18n="strategy"></dt><dd id="ai-strategy">—</dd></div>
+        <div><dt data-i18n="strategyConfidence"></dt><dd id="ai-strategy-confidence">—</dd></div>
+        <div><dt data-i18n="decision"></dt><dd id="ai-decision">—</dd></div>
+        <div><dt data-i18n="reasons"></dt><dd id="ai-reasons">—</dd></div>
+      </dl>
+    </div>
+  </div>
+</div>
+<section id="telegram-panel" class="panel"><h2 data-i18n="telegram" data-icon="bot"></h2><p id="telegram-state"></p><label for="telegram-profile-select" data-i18n="savedKeys"></label><select id="telegram-profile-select"></select><div class="actions"><button id="telegram-profile-use" data-i18n="useKey"></button><button id="telegram-profile-delete" data-i18n="deleteKey"></button><button id="telegram-profile-add" data-i18n="newKey" data-icon="bot"></button></div><p class="muted" data-i18n="secureKeys"></p><details id="telegram-new-key"><summary data-i18n="newKey"></summary><p dir="ltr">@BotFather · /newbot</p><form id="telegram-connect-form"><label for="telegram-profile-label" data-i18n="keyName"></label><input id="telegram-profile-label" maxlength="50"><label for="telegram-token" data-i18n="secretKey"></label><input id="telegram-token" type="password" maxlength="130" autocomplete="off" spellcheck="false" dir="ltr"><button id="telegram-connect" class="primary" data-i18n="verify" data-icon="check"></button></form></details><div id="telegram-pairing" hidden><p data-i18n="pairHelp"></p><code id="telegram-pair-command" dir="ltr"></code><button id="telegram-pair" data-i18n="pair"></button></div><button id="telegram-test" data-i18n="test" data-icon="bot"></button><p id="telegram-feedback" role="status"></p><details><summary data-i18n="presentation"></summary><form id="presentation-form"><label class="check"><input id="telegram-photos" type="checkbox"><span data-i18n="photos"></span></label><label for="telegram-timezone" data-i18n="timezone"></label><select id="telegram-timezone"><option>Africa/Casablanca</option><option>UTC</option></select><label for="telegram-broker" data-i18n="affiliate"></label><input id="telegram-broker" type="url" maxlength="1500" dir="ltr"><button class="primary" data-i18n="save"></button></form></details></section></div></section>
+<section id="page-automation" class="page" hidden><section class="panel"><div class="panel-heading"><h1 data-i18n="batchTitle" data-icon="pulse"></h1><button id="batch-settings" type="button" data-i18n="control" data-icon="settings"></button></div><p id="batch-diagnostic" role="status"></p><div class="panel-heading"><h2 id="batch-state"></h2><span id="batch-count" class="badge" dir="ltr"></span></div><p id="batch-policy" class="muted"></p><div id="batch-progress" class="batch-progress"></div><form id="batch-form" class="actions"><button id="batch-arm" class="primary" data-i18n="signalOn" data-icon="play"></button><button id="batch-pause" type="button" data-i18n="signalOff" data-icon="stop"></button><button id="batch-reset" type="button" data-i18n="signalNew" data-icon="refresh"></button></form><p class="muted" data-i18n="proxy"></p><p id="batch-feedback" role="status"></p></section><div id="batch-stats" class="stats"></div><section class="panel"><div class="panel-heading"><h2 data-i18n="results" data-icon="history"></h2><button id="export-outcomes" data-i18n="export" data-icon="download"></button></div><label class="check"><input id="all-outcomes" type="checkbox"><span data-i18n="allResults"></span></label><div id="outcome-list" class="outcome-list"></div></section></section>
+<section id="page-trades" class="page" hidden>
+  <section class="panel">
+    <h1 data-i18n="tradeWatch" data-icon="eye"></h1>
+    <p class="muted" data-i18n="tradeWatchHelp"></p>
+    <p id="trade-watch-state" role="status"></p>
+    <div id="trade-watch-rows"></div>
+  </section>
+</section>
+<section id="page-touch" class="page" hidden>
+<section class="panel dashboard-touch">
+  <h1 data-i18n="touchDashboard" data-icon="target"></h1>
+  <p class="muted" data-i18n="touchDashboardHelp"></p>
+  <form id="dashboard-chart-form">
+    <div class="field-grid">
+      <label><span data-i18n="pairs"></span><select id="dashboard-pair" required dir="ltr"></select></label>
+      <label><span data-i18n="chartFrameLabel"></span><select id="dashboard-duration" dir="ltr"><option value="60">1M</option><option value="300">5M</option></select></label>
+      <label><span>Timer</span><select id="dashboard-timer" dir="ltr"><option value="60">1M</option><option value="300">5M</option></select></label>
+    </div>
+<label for="touch-amount-mode" data-i18n="amountMode"></label><select id="touch-amount-mode"><option value="fixed" data-i18n="fixedAmount"></option><option value="percent" data-i18n="percentAmount"></option></select><div class="field-grid"><label><span data-i18n="touchAmount"></span><input id="touch-amount" type="number" min="1" max="1000" step=".01" value="1"></label><label><span data-i18n="capitalPercent"></span><input id="touch-percent" type="number" min=".01" max="100" step=".01" value="1"></label></div>
+    <button id="dashboard-apply" class="primary" data-i18n="touchDashboardApply"></button>
+  </form>
+  <p id="dashboard-observed" class="muted" dir="auto"></p>
+  <dl class="dashboard-sync-results">
+    <div><dt data-i18n="pairs"></dt><dd id="dashboard-pair-result" role="status"></dd></div>
+    <div><dt data-i18n="chartFieldsLabel"></dt><dd id="dashboard-duration-result" role="status"></dd></div>
+  </dl>
+</section>
+<section class="panel" id="touch-memory-panel">
+  <h2 data-i18n="memoryTitle" data-icon="history"></h2>
+  <p class="muted" data-i18n="memoryHelp"></p>
+  <label class="check"><input id="touch-memory-enabled" type="checkbox" disabled><span data-i18n="memoryEnable"></span></label>
+  <p id="touch-memory-state" role="status"></p>
+  <div id="touch-memory-views"></div>
+</section>
+<section class="panel" id="bot2-panel">
+	  <h2>Bot 2 · Auto Trade</h2>
+	  <p class="muted" data-i18n="bot2Help"></p>
+	  <p id="bot2-state" role="status"></p>
+	  <form id="bot2-form">
+	    <label for="bot2-token" data-i18n="secretKey"></label>
+	    <input id="bot2-token" type="password" required maxlength="121" autocomplete="off" spellcheck="false" dir="ltr">
+	    <button id="bot2-verify" class="primary" data-i18n="bot2Verify"></button>
+	  </form>
+	  <div id="bot2-pairing" hidden>
+	    <p data-i18n="pairHelp"></p><code id="bot2-command" dir="ltr"></code>
+	    <div class="actions">
+	      <button id="bot2-pair" data-i18n="pair"></button>
+	      <button id="bot2-renew" data-i18n="bot2Renew"></button>
+	    </div>
+	  </div>
+	  <p class="muted" data-i18n="bot2PresentationShared"></p>
+	  <div class="actions">
+	    <label for="bot2-test-duration" data-i18n="duration"></label>
+	    <select id="bot2-test-duration" dir="ltr"><option value="60">1M</option><option value="300">5M</option></select>
+	    <button id="bot2-test" data-i18n="test"></button>
+	    <button id="bot2-enable" data-i18n="bot2Enable"></button>
+	    <button id="bot2-disable" data-i18n="bot2Disable"></button>
+	  </div>
+	  <p id="bot2-delivery" class="muted"></p>
+	  <p id="bot2-feedback" role="status"></p>
+</section>
+<section class="panel"><h2 data-i18n="touchTitle" data-icon="target"></h2><p class="touch-notice" data-i18n="touchNotice"></p><p id="touch-state" role="status"></p><div id="touch-account" class="stats"></div></section>
+<section class="panel" aria-labelledby="prep-control-title">
+  <h2 id="prep-control-title" data-i18n="prepControlTitle" data-icon="target"></h2>
+  <p id="prep-control-state" role="status"></p>
+  <form id="prep-control-form">
+    <div class="field-grid">
+      <label><span data-i18n="prepLimit"></span><input id="prep-limit" type="number" min="1" max="100" value="10" required></label>
+      <label><span data-i18n="prepFreshness"></span><input id="prep-freshness" type="number" min="1" max="50" value="40" required></label>
+    </div>
+    <div class="actions">
+      <button id="prep-arm" class="primary" disabled data-i18n="prepArm"></button>
+      <button id="touch-stop" type="button" data-i18n="emergency"></button>
+    </div>
+  </form>
+  <p id="prep-control-feedback" role="status"></p>
+  <details><summary data-i18n="prepActivity"></summary><ol id="prep-activity"></ol></details>
+</section>
+<div class="settings-grid"><section class="panel"><h2 data-i18n="touchSettings" data-icon="settings"></h2><form id="touch-form"><fieldset id="touch-fields"><label for="touch-account-mode" data-i18n="accountMode"></label><select id="touch-account-mode"><option value="demo" data-i18n="touchDemo"></option><option value="real" data-i18n="touchReal"></option></select><label for="touch-mode" data-i18n="touchMode"></label><select id="touch-mode"><option value="confirmation" data-i18n="touchConfirmation"></option><option value="automatic" data-i18n="touchAutomatic"></option></select><p id="touch-auto-note" class="muted" data-i18n="touchAutoLocked"></p><label class="check"><input id="touch-enabled" type="checkbox"><span data-i18n="touchEnable"></span></label><div class="field-grid"><label><span data-i18n="touchMin"></span><input id="touch-min" type="number" min="1" max="1000" step=".01" value="1"></label><label><span data-i18n="touchMax"></span><input id="touch-max" type="number" min="1" max="1000" step=".01" value="1000"></label></div></fieldset><div class="actions"><button id="touch-save" class="primary" data-i18n="save"></button></div></form><p id="touch-feedback" role="status"></p></section><section class="panel"><h2 data-i18n="touchPlan" data-icon="chart"></h2><div id="touch-plan"></div><button id="touch-prepare" class="primary" data-i18n="touchPrepare" disabled></button><p class="muted" data-i18n="touchManualFinal"></p><p class="muted" data-i18n="notProbability"></p><details><summary data-i18n="evidence"></summary><pre id="touch-evidence" dir="ltr"></pre></details></section></div></section>
+</main><div id="toast" class="toast" role="status" hidden></div><footer class="app-foot"><span dir="ltr">QUOTEX AI SNIPER PRO · <span class="creator-credit"><span data-i18n="creatorCredit">تطوير</span> <bdi>Lamhaddass</bdi></span></span><span data-i18n="noOrders"></span></footer></body></html>

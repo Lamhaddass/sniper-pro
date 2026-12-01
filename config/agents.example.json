@@ -1,0 +1,11 @@
+{
+  "min_payout": "0.70",
+  "max_drawdown_fraction": "0.20",
+  "max_loss_streak": 3,
+  "cooldown_bars": 10,
+  "min_efficiency": 0.20,
+  "min_trend_atr": 0.20,
+  "min_atr_fraction": 0.00001,
+  "max_atr_fraction": 0.02,
+  "max_bar_atr": 3.0
+}

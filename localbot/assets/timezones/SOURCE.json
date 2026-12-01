@@ -1,0 +1,9 @@
+{
+  "package": "tzdata",
+  "version": "2026.5",
+  "upstream": "https://github.com/python/tzdata",
+  "file": "Africa/Casablanca",
+  "sha256": "6b026cdcb00868a3dc1f24f7072a1ce3ac0c3ff83b3d847fee5f3cc01fa85f50",
+  "iana_version": "2026e",
+  "iana_source": "https://github.com/eggert/tz/blob/main/africa"
+}

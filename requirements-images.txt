@@ -1,0 +1,2 @@
+# Optional local Telegram photo rendering. Core analytics and text alerts use stdlib.
+Pillow==13.0.0

@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><title>LOCAL FIXTURE · NOT QUOTEX</title></head><body>
+<h1>Local UI adapter fixture — not market data, not Quotex</h1>
+<button id="menu">Indicators</button><section id="choices" hidden><button id="rsi">RSI</button><button id="ema">Exponential Moving Average</button><button id="macd">MACD</button><button id="atr">ATR</button></section>
+<dialog id="settings"><h2>RSI settings</h2><label for="period">Período - +</label><input id="period" type="number" value="14"><button id="apply">Apply</button></dialog>
+<button id="buy">Buy</button><input id="amount" type="number" value="1" aria-label="Amount"><main><div id="graph"><canvas width="100" height="50"></canvas><span id="applied"></span></div></main>
+<script>window.tradeClicks=0;window.applyClicks=0;document.getElementById('menu').onclick=()=>document.getElementById('choices').hidden=false;document.getElementById('rsi').onclick=()=>document.getElementById('settings').showModal();document.getElementById('buy').onclick=()=>window.tradeClicks++;document.getElementById('apply').onclick=()=>{window.applyClicks++;document.getElementById('applied').textContent='RSI '+document.getElementById('period').value;document.getElementById('settings').close()};</script></body></html>

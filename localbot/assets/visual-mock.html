@@ -1,0 +1,16 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="local-token" content="__LOCAL_TOKEN__"><title>SNIPER PRO · Visual Lab</title><link rel="stylesheet" href="/assets/visual-mock.css"><script src="/assets/visual-recognition.cjs" defer></script><script src="/assets/visual-mock.js" defer></script></head><body>
+<header><img src="/assets/sniper-logo.png" alt="SNIPER PRO"><div><b>SNIPER PRO · VISUAL LAB</b><p id="lab-description"></p></div><select id="lab-language" aria-label="Language"><option value="ar">AR</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="pt">PT</option><option value="de">DE</option><option value="it">IT</option></select></header>
+<main><p id="lab-notice" class="notice"></p><form id="lab-start-form">
+<label><span data-text="capital"></span><input id="lab-capital" value="100" type="number" min="1" max="1000000000" step=".01" required></label>
+<label><span data-text="stake"></span><input id="lab-stake" value="1" type="number" min="1" max="1000" step=".01" required></label>
+<label><span data-text="duration"></span><select id="lab-duration"><option value="60">1M</option><option value="300">5M</option></select></label>
+<label><span data-text="stop"></span><input id="lab-stop-percent" type="number" min="1" max="100" step=".01" value="70" required></label>
+<label><span data-text="labTradeLimit"></span><select id="lab-trade-limit"><option>1</option><option>5</option><option selected>10</option><option>20</option><option>50</option><option>100</option></select></label>
+<label><span data-text="labDailyLoss"></span><input id="lab-daily-loss" type="number" min=".01" max="1000000000" step=".01" value="100" required></label>
+<label><span data-text="labLossStreak"></span><input id="lab-loss-streak" type="number" min="1" max="100" value="10" required></label>
+<label><span data-text="prepFreshness"></span><input id="lab-max-age" type="number" min="1" max="50" value="50" required></label>
+<button id="lab-start" data-text="newSession"></button></form>
+<p data-text="labConcurrency"></p>
+<div class="actions"><button id="lab-seek" data-text="seek"></button><button id="lab-settle" data-text="settle"></button><button id="lab-stop" class="danger" data-text="emergency"></button></div><p id="lab-feedback" role="status" aria-live="polite"></p>
+<div id="lab-surface" dir="ltr"><canvas id="lab-canvas" width="960" height="640" role="img" aria-label="Owned local synthetic trading mock"></canvas><input id="lab-amount" class="surface-field" type="text" inputmode="decimal" maxlength="7" aria-label="Paper amount" autocomplete="off" spellcheck="false"><input id="lab-minutes" class="surface-field" type="text" inputmode="numeric" maxlength="2" aria-label="Expiry in minutes" autocomplete="off" spellcheck="false"><button id="lab-up" class="surface-button" aria-label="UP local paper">UP</button><button id="lab-down" class="surface-button" aria-label="DOWN local paper">DOWN</button></div>
+<p id="lab-help"></p><details><summary data-text="evidence"></summary><pre id="lab-evidence" dir="ltr"></pre></details><a href="/" data-text="back"></a></main></body></html>

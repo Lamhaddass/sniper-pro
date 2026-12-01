@@ -1,0 +1,17 @@
+{
+  "id": "closed-bar-momentum-hypothesis-1",
+  "status": "frozen_before_first_experiment_run",
+  "core_policy_tag": "v0.3-demo-verified",
+  "shared_assumptions": {"stake": "1", "initial_balance": "100", "tie": "refund", "step_seconds": 60},
+  "purpose": "Test implementation and compare a fixed momentum filter; no claim of profit or calibrated accuracy.",
+  "data": {"kind": "synthetic", "generator": "existing Gaussian/sine v1", "seeds": [17, 89, 2026], "bars_per_seed": 1500},
+  "momentum": {"lookback_bars": 3, "min_move_atr": 0.5},
+  "walkforward": {"min_train": 300, "test_bars": 200, "gap_bars": 5, "holdout_fraction": 0.2, "ml_enabled": false},
+  "scenarios": [
+    {"name": "standard", "payout": "0.80", "fee": "0", "adverse_bps": "0", "expiry_bars": 1},
+    {"name": "stress", "payout": "0.70", "fee": "0.01", "adverse_bps": "0.5", "expiry_bars": 1}
+  ],
+  "selection_policy": "No parameter search, no automatic promotion, no selection of only favorable seeds/scenarios. Publish all results. The original seed42 report is already viewed and is not treated as new evidence.",
+  "market_validation": "NOT TESTED; new synthetic seeds do not establish real-market generalization.",
+  "intrabar_momentum": "NOT IMPLEMENTED; completed bars only. No broker, ticks, Telegram or cloud."
+}

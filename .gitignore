@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.dpapi
+data/demo-*.csv
+reports/demo-*/
+runtime/
+desktop/node_modules/
+desktop/runtime/
+
+# Local data and release outputs
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+*.pem
+*.key
+.vercel/
+.pytest_cache/
+reports/

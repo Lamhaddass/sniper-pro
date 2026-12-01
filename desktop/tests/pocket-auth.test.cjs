@@ -1,0 +1,20 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {EventEmitter}=require('node:events');
+const {installPocketGoogleLogin}=require('../pocket-auth.cjs');
+test('Pocket Google link is sent to the regular browser, never an embedded popup',()=>{
+ const contents=new EventEmitter();let opened=0,prevented=0,windowHandler;
+ contents.setWindowOpenHandler=handler=>{windowHandler=handler};
+ installPocketGoogleLogin(contents,()=>opened++);
+ assert.deepEqual(windowHandler({url:'https://pocketoption.com/en/login?social=Google'}),{action:'deny'});
+ assert.equal(opened,1);
+ assert.deepEqual(windowHandler({url:'https://accounts.google.com/o/oauth2/v2/auth?state=secret'}),{action:'deny'});
+ assert.equal(opened,2);
+ assert.deepEqual(windowHandler({url:'https://evil.test/'}),{action:'deny'});
+ assert.equal(opened,2);
+ contents.emit('will-navigate',{url:'https://pocketoption.com/en/login?social=Google',isMainFrame:true,preventDefault(){prevented++}});
+ assert.equal(prevented,1);assert.equal(opened,3);
+ contents.emit('will-navigate',{url:'https://pocketoption.com/en/login?social=Google',isMainFrame:false,preventDefault(){prevented++}});
+ assert.equal(prevented,1);assert.equal(opened,3);
+});

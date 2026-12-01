@@ -1,0 +1,2 @@
+# Core analytics and text alerts: Python 3.11+ standard library only.
+# Optional Telegram image cards: install requirements-images.txt separately.

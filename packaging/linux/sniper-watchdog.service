@@ -1,0 +1,9 @@
+[Unit]
+Description=Check the running SNIPER PRO desktop for a sustained fault
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/apps/SNIPER-PRO
+ExecStart=%h/apps/SNIPER-PRO/.venv/bin/python -B -m localbot.runtime_watchdog
+TimeoutStartSec=2min
+UMask=0077

@@ -1,0 +1,7 @@
+{
+  "notice": "Interface configuration examples only; no CLI loader or network implementation. No free API access assumed.",
+  "reviewers": [
+    {"provider": "gpt-6", "model": "", "enabled": false},
+    {"provider": "claude", "model": "", "enabled": false}
+  ]
+}
